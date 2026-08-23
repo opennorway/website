@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/pages/news-list.css';
+
+// Use glob import to get all markdown files
+const posts = Object.entries(import.meta.glob('./../content/nyheter/*.md'))
+  .map(([path, importPost]) => {
+    const slug = path.split('/').pop()?.replace('.md', '');
+    return { slug, importPost };
+  })
+  .map(async ({ slug, importPost }) => {
+    const post = await importPost();
+    return { slug, ...post };
+  });
+
+const resolvedPosts = await Promise.all(posts);
+---
+
+<Layout title="Nyheter - OpenNorway" description="Les de siste nyhetene og oppdateringene fra OpenNorway om åpne standarder, kildekode og digital transformasjon i Norge.">
+  <Navbar slot="navbar" lang="no" />
+  
+  <div class="news-container">
+    <div class="news-grid">
+      {resolvedPosts.map(post => (
+        <article class="news-card">
+          <h2><a href={`/nyheter/${post.slug}`}>{post.frontmatter.title}</a></h2>
+          <div class="post-meta">
+            <time datetime={post.frontmatter.pubDate}>{new Date(post.frontmatter.pubDate).toLocaleDateString('no-NO', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+            {post.frontmatter.readingTime && <span class="reading-time">• {post.frontmatter.readingTime} min lesing</span>}
+          </div>
+          {post.frontmatter.description && <p class="description">{post.frontmatter.description}</p>}
+          <div class="authors">
+            {post.frontmatter.authors.map((author, index) => (
+              <div class="author" key={index}>
+                {author.avatar && <img src={author.avatar} alt={author.name} class="author-avatar" />}
+                <span class="author-name">{author.name}</span>
+              </div>
+            ))}
+          </div>
+          <a href={`/nyheter/${post.slug}`} class="read-more">Les mer →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+  <Footer slot="footer" lang="no" />
+</Layout>

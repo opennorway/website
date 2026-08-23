@@ -1,0 +1,86 @@
+---
+import { SITE_TITLE, SITE_DESCRIPTION } from '../config';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+}
+
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, lang = 'no' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} data-theme="light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		
+		<!-- Favicon -->
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" href="/favicon.svg" />
+		<meta name="theme-color" content="#eceff4" id="theme-color-meta" />
+		<script is:inline>
+			(() => {
+				const htmlElement = document.documentElement;
+				const themeColorMeta = document.getElementById('theme-color-meta');
+				const savedTheme = localStorage.getItem('theme');
+				const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+				const currentTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+
+				htmlElement.setAttribute('data-theme', currentTheme);
+
+				if (themeColorMeta) {
+					themeColorMeta.content = currentTheme === 'dark' ? '#2e3440' : '#eceff4';
+				}
+			})();
+		</script>
+		
+
+		
+		<!-- Meta Tags -->
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="keywords" content="åpne standarder, open source, Norge, teknologi, digitalisering" />
+		<meta name="author" content="OpenNorway" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		
+		<!-- OpenGraph / Social Media Meta Tags -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content="https://opennorway.no" />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="https://opennorway.no/logo.png" />
+		<meta property="og:site_name" content="OpenNorway" />
+		<meta property="og:locale" content="nb_NO" />
+		
+		<!-- Twitter Card Meta Tags -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content="https://opennorway.no/logo.png" />
+		<meta name="twitter:site" content="@OpenNorway" />
+		<meta name="twitter:creator" content="@OpenNorway" />
+		
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;600;700&display=swap" rel="stylesheet">
+		
+		<!-- Canonical URL -->
+		<link rel="canonical" href="https://opennorway.no" />
+		
+		<!-- Dynamic Title -->
+		<title>{title}</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
+		<slot name="navbar" />
+		<main id="main-content">
+			<slot />
+		</main>
+		<slot name="footer" />
+	</body>
+</html>

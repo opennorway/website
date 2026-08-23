@@ -1,0 +1,22 @@
+---
+import opennorwayLogo from '../assets/logo.svg';
+import opennorwayLogoWhite from '../assets/logo-white.svg';
+import background from '../assets/background.svg';
+import '../styles/components/welcome-en.css';
+---
+
+<div id="container">
+	<img id="background" src={background.src} alt="" fetchpriority="high" />
+	<main>
+		<section id="hero">
+				<img src={opennorwayLogo.src} width="300" alt="OpenNorway - Norwegian interest group for open standards and source code" class="hero-logo logo-light" />
+				<img src={opennorwayLogoWhite.src} width="300" alt="OpenNorway - Norwegian interest group for open standards and source code" class="hero-logo logo-dark" />
+			<h1 class="centered">
+				Norwegian interest group for open standards and code.
+			</h1>
+			<section id="links">
+				<a class="button" href="/en/org">About us</a>
+			</section>
+		</section>
+	</main>
+</div>
